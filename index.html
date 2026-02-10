@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自己紹介ページ</title>
+    <style>
+        /* CSS: 初心者らしい、シンプルで清潔感のあるデザイン */
+        body {
+            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f4f8;
+            color: #333;
+        }
+
+        header {
+            background-color: #4a90e2;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        section {
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #ccc;
+        }
+
+        h2 {
+            color: #4a90e2;
+            border-left: 5px solid #4a90e2;
+            padding-left: 10px;
+        }
+
+        .hobby-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            list-style: none;
+            padding: 0;
+        }
+
+        .hobby-list li {
+            background: #e1f5fe;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #777;
+            margin-top: 50px;
+            padding: 20px;
+        }
+
+        button {
+            background-color: #4a90e2;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #357abd;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Welcome to My Profile</h1>
+        <p id="greeting">こんにちは！</p>
+    </header>
+
+    <main>
+        <section id="about">
+            <h2>自己紹介</h2>
+            <p>はじめまして。現在、大学1年生（19歳）の学生です。</p>
+            <p>昔からパソコンを触ることが好きで、現在はセキュリティエンジニアを目指して勉強中です。また、英語を学ぶことも得意としています。</p>
+        </section>
+
+        <section id="hobbies">
+            <h2>興味・関心</h2>
+            <ul class="hobby-list">
+                <li>投資（趣味）</li>
+                <li>心理学・哲学</li>
+                <li>Webアプリ開発</li>
+                <li>東方Project（永夜抄など）</li>
+            </ul>
+        </section>
+
+        <section id="goals">
+            <h2>これからの目標</h2>
+            <p>4月からは放送大学への編入を考えており、情報の分野についてより深く専門的に学びたいと思っています。特にセキュリティ分野において、社会に貢献できる知識を身につけることが今の目標です。</p>
+        </section>
+
+        <section id="interactive">
+            <h2>ちょっとした機能</h2>
+            <p>ボタンを押すと、今の気持ちを表示します。</p>
+            <button onclick="showMessage()">ボタンを押す</button>
+            <p id="message-area"></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 My Profile Page</p>
+    </footer>
+
+    <script>
+        // JavaScript: 時間帯による挨拶の変化とボタンアクション
+        
+        // 1. 時間帯で挨拶を変える
+        const now = new Date();
+        const hour = now.getHours();
+        const greetingElement = document.getElementById('greeting');
+
+        if (hour >= 5 && hour < 12) {
+            greetingElement.innerText = "おはようございます！";
+        } else if (hour >= 12 && hour < 18) {
+            greetingElement.innerText = "こんにちは！";
+        } else {
+            greetingElement.innerText = "こんばんは！";
+        }
+
+        // 2. ボタンを押した時の処理
+        function showMessage() {
+            const messages = [
+                "今日もプログラミングの勉強を頑張ります！",
+                "セキュリティの知識を深めたいです。",
+                "投資のチャートをチェックするのを忘れないようにします。",
+                "哲学的な思考を巡らせる時間が好きです。"
+            ];
+            const randomIndex = Math.floor(Math.random() * messages.length);
+            document.getElementById('message-area').innerText = messages[randomIndex];
+        }
+    </script>
+</body>
+</html>
